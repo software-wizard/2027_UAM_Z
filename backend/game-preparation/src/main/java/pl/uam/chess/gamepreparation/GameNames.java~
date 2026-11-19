@@ -1,0 +1,10 @@
+package pl.uam.chess.gamepreparation;
+
+import lombok.Value;
+
+@Value
+public class GameNames {
+    String white;
+    String black;
+
+}

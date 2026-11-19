@@ -1,4 +1,7 @@
 backend/target/
+backend/chess/target/
+backend/lobby/target/
+backend/game-preparation/target/
 frontend/node_modules/
 frontend/dist/
 .idea/

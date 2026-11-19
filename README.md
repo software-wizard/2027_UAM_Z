@@ -12,7 +12,7 @@ Aplikacja nie ogłasza mata, pata ani remisu.
 docker compose up --build
 ```
 
-Plansza: http://localhost:3000
+Wejście: http://localhost:3000 — lobby, imiona, potem plansza.
 
 Debugger backendu: `localhost:5005` (JDWP). Aplikacja wstaje od razu, debugger można podłączyć w dowolnej chwili. W Cursorze: Run and Debug, konfiguracja „Docker: backend”.
 
@@ -30,7 +30,7 @@ Potrzebne Java 21, Maven i Node.js.
 
 ```bash
 cd backend
-mvn spring-boot:run
+mvn -pl lobby -am spring-boot:run
 ```
 
 ```bash
@@ -39,7 +39,7 @@ npm install
 npm run dev
 ```
 
-Plansza: http://localhost:5173
+Wejście: http://localhost:5173 — lobby, imiona, potem plansza.
 
 ## Zadania: złoto, energia, ulepszenia, umiejętności
 

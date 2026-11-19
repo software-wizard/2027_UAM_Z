@@ -12,7 +12,7 @@ const PIECE_NAMES = {
   PAWN: "pion",
 };
 
-export default function App() {
+export default function App({ players }) {
   const [game, setGame] = useState(null);
   const [error, setError] = useState("");
   const pending = useRef(false);
@@ -119,6 +119,13 @@ export default function App() {
           </button>
         </header>
 
+        {players?.black && (
+          <p className="seat">
+            <span className="swatch black" />
+            {players.black}
+          </p>
+        )}
+
         <div className="frame">
           <div className="board" aria-label="Szachownica">
             {ROWS.map((row) => (
@@ -158,6 +165,13 @@ export default function App() {
             ))}
           </div>
         </div>
+
+        {players?.white && (
+          <p className="seat">
+            <span className="swatch white" />
+            {players.white}
+          </p>
+        )}
 
         <p className="hint">
           Kliknij figurę gracza przy ruchu. Kropka oznacza wolne pole, obręcz bicie. Inne pole
