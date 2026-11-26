@@ -12,10 +12,12 @@ class GeberishTest {
         PrepPlayer player = new PrepPlayer("Player", 10);
         SkillStore skillStore= new SkillStore();
 
-        skillStore.buySkill(player, new Skill("a", 5));
+        skillStore.buySkill(player, new Skill("a", 5, "sample description"));
         assertThat(player.getSkills()).hasSize(1);
-        skillStore.buySkill(player, new Skill("b", 10));
+
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> skillStore.buySkill(player, new Skill("b", 10, "description")));
         assertThat(player.getSkills()).hasSize(1);
-        assertThatIllegalArgumentException();
+
     }
 }
