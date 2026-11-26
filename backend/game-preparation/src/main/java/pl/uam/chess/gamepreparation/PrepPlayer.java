@@ -2,6 +2,7 @@ package pl.uam.chess.gamepreparation;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import pl.uam.chess.model.PieceColor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.List;
 @Getter
 @AllArgsConstructor
 public class PrepPlayer {
-    private String name;
+    private PieceColor color;
     private final List<Skill> skills = new ArrayList<>();
     private int coins;
 

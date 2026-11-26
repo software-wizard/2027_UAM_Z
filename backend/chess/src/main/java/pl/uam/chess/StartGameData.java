@@ -1,10 +1,9 @@
-package pl.uam.chess.gamepreparation;
+package pl.uam.chess;
 
 import lombok.Value;
 
 @Value
-public class PlayerNames {
+public class StartGameData {
     String white;
     String black;
-
 }

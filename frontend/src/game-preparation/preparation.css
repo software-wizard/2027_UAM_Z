@@ -1,0 +1,227 @@
+.preparation {
+  width: min(960px, 100%);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.preparation h2,
+.preparation button {
+  font: inherit;
+}
+
+.preparation-head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.preparation-head h1 {
+  margin-bottom: 0.35rem;
+}
+
+.prep-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(243, 239, 230, 0.16);
+  border-radius: 16px;
+  padding: 1rem 1rem 1.1rem;
+}
+
+.preparation h2 {
+  margin: 0 0 0.85rem;
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skill-card {
+  width: 9.5rem;
+  min-height: 9.5rem;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.45rem;
+  padding: 0.85rem 0.55rem;
+  color: var(--ink);
+  background: rgba(22, 32, 28, 0.55);
+  border: 1px solid rgba(243, 239, 230, 0.22);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.skill-card:hover {
+  border-color: rgba(240, 213, 108, 0.75);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.skill-card:focus-visible {
+  outline: 2px solid #f0d56c;
+  outline-offset: 3px;
+}
+
+.skill-icon {
+  width: 2.8rem;
+  height: 2.8rem;
+}
+
+.skill-card-name {
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+
+.skill-card-cost {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+}
+
+.coin-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+}
+
+.rosters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.roster.active {
+  border-color: rgba(240, 213, 108, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(240, 213, 108, 0.35);
+}
+
+.roster-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.pawn-icon {
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+}
+
+.roster-name {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.roster-name input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(243, 239, 230, 0.28);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+}
+
+.roster-name input:focus-visible {
+  outline: 2px solid #f0d56c;
+  outline-offset: 3px;
+}
+
+.coins {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: none;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.roster .new-game {
+  margin-top: 0.9rem;
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.preparation-next {
+  justify-self: center;
+}
+
+.preparation .error {
+  text-align: center;
+}
+
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(8, 12, 10, 0.72);
+}
+
+.popup {
+  width: min(24rem, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  padding: 1.4rem 1.3rem 1.2rem;
+  text-align: center;
+  background: #1d2a24;
+  border: 1px solid rgba(243, 239, 230, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.popup .skill-icon {
+  width: 4.25rem;
+  height: 4.25rem;
+}
+
+.popup h2 {
+  margin: 0;
+}
+
+.popup-cost {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.popup-description,
+.popup-turn {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.popup-actions .start,
+.popup-actions .new-game {
+  flex: 1;
+}
+
+@media (max-width: 720px) {
+  .rosters {
+    grid-template-columns: 1fr;
+  }
+}

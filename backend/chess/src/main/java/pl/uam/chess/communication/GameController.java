@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import pl.uam.chess.StartGameData;
 
 @RestController
 @RequestMapping("/api/game")
@@ -27,7 +28,7 @@ public class GameController {
     }
 
     @PostMapping
-    public GameView start() {
-        return gameService.start();
+    public GameView start(StartGameData gameData) {
+        return gameService.start(gameData);
     }
 }

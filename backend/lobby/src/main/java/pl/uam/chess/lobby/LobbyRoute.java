@@ -6,5 +6,4 @@ import lombok.Value;
 public class LobbyRoute {
     String location;
     String mode;
-
 }

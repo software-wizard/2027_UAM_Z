@@ -1,6 +1,7 @@
 package pl.uam.chess.communication;
 
 import org.springframework.stereotype.Service;
+import pl.uam.chess.StartGameData;
 import pl.uam.chess.logic.engine.Game;
 import pl.uam.chess.logic.engine.GameSession;
 import pl.uam.chess.logic.engine.SelectionManager;
@@ -24,7 +25,7 @@ public class GameService {
         return prepareGameView();
     }
 
-    public synchronized GameView start() {
+    public synchronized GameView start(StartGameData aGameData) {
         session = new GameSession();
         return prepareGameView();
     }

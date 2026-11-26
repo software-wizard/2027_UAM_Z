@@ -1,11 +1,12 @@
 # Szachy
 
-Dwie osoby przy jednej przeglądarce. Białe i czarne grają na zmianę.
-Serwer trzyma partię i liczy ruchy, przeglądarka tylko pokazuje planszę i wysyła kliknięcia.
-
-Pion na ostatniej linii staje się hetmanem. Działa roszada i bicie w przelocie.
-Aplikacja nie ogłasza mata, pata ani remisu.
-
+Standardowe szachy + specjalne rozwinięcie:
+1. Gracz przed rozpoczęciem partii kupuje ulepszenia figur, czary, umiejętności gracza
+    - ulepszenie figur - figura porusza się inaczej lub ma do wykorzystania umiejętność
+    - czar - rzucamy go zamiast poruszyć się figurą
+    - umiejętność gracza - rzucana przed po lub zamiast ruchu figurą
+2. W fazie rozgrywki gracze przygotowują się kupując rzeczy na zmianę
+3. W fazie gry gracz może wykorzystać wszystko co zostało zakupione
 ## Docker
 
 ```bash
@@ -13,6 +14,7 @@ docker compose up --build
 ```
 
 Wejście: http://localhost:3000 — lobby, imiona, potem plansza.
+localhost:8080 - backend api prezentowane w swagger.
 
 Debugger backendu: `localhost:5005` (JDWP). Aplikacja wstaje od razu, debugger można podłączyć w dowolnej chwili. W Cursorze: Run and Debug, konfiguracja „Docker: backend”.
 
@@ -42,8 +44,6 @@ npm run dev
 Wejście: http://localhost:5173 — lobby, imiona, potem plansza.
 
 ## Zadania: złoto, energia, ulepszenia, umiejętności
-
-Wspólny kontrakt jest taki: przed partią wydajesz 10 złota, w partii po własnym ruchu dostajesz 1 energię, a poniżej są zadania — szkielet ekonomii, ulepszenia, trzy nowe figury i 100 umiejętności.
 
 ### Kontrakt dla wszystkich zadań
 

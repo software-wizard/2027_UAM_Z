@@ -6,5 +6,4 @@ import lombok.Value;
 public class Preparation {
     String white;
     String black;
-
 }
