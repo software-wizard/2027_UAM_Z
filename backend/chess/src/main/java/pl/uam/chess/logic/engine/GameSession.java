@@ -31,6 +31,9 @@ public final class GameSession {
 
     public GameSession(PositionSetup setup, Consumer<EventBus> extend) {
         Board board = new Board();
+
+//        SKillFacotry.register(class)
+
         game = new Game(board, setup);
         LegalMovesCalculator legalMovesCalculator = new LegalMovesCalculator(game);
         mateCalculator = new MateCalculator(board, game, legalMovesCalculator);
