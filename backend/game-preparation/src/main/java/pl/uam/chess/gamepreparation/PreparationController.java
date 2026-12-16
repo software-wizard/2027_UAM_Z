@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import pl.uam.chess.model.PieceColor;
 
 @RestController
 @RequestMapping("/api/preparation")
@@ -35,7 +34,7 @@ public class PreparationController {
     }
 
     @GetMapping("/players/{color}")
-    public PrepPlayerDto player(@PathVariable PieceColor color) {
+    public PrepPlayerDto player(@PathVariable PlayerSide color) {
         return preparationService.player(color);
     }
 

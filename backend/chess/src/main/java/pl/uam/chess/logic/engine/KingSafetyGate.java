@@ -1,6 +1,5 @@
 package pl.uam.chess.logic.engine;
 
-import pl.uam.chess.logic.move.Board;
 import pl.uam.chess.logic.move.MoveMaker;
 import pl.uam.chess.logic.move.MovePlayed;
 import pl.uam.chess.logic.pieces.ChessPosition;

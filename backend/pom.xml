@@ -21,6 +21,7 @@
         <module>chess</module>
         <module>game-preparation</module>
         <module>lobby</module>
+        <module>converter</module>
     </modules>
 
     <properties>
@@ -39,6 +40,11 @@
             <dependency>
                 <groupId>pl.uam</groupId>
                 <artifactId>game-preparation</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>pl.uam</groupId>
+                <artifactId>converter</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

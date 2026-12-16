@@ -27,6 +27,11 @@ public class GameController {
         return gameService.click(request.getColumn(), request.getRow());
     }
 
+    @PostMapping("/skills/use")
+    public GameView useSkill(@RequestBody UseSkillRequest request) {
+        return gameService.useSkill(request.getSkill(), request.getColumn(), request.getRow());
+    }
+
     @PostMapping
     public GameView start(StartGameData gameData) {
         return gameService.start(gameData);

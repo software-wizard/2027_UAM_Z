@@ -4,14 +4,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import pl.uam.chess.logic.move.Board;
 import pl.uam.chess.logic.pieces.ChessPosition;
-import pl.uam.chess.logic.preparation.PositionSetup;
 import pl.uam.chess.model.Piece;
 import pl.uam.chess.model.PieceColor;
 import pl.uam.chess.model.Square;
 
-public final class Game implements ChessPosition {
+final class Game implements ChessPosition {
 
     private final Board board;
     private final Map<Class<? extends RuleState>, RuleState> rules = new LinkedHashMap<>();
@@ -19,7 +17,7 @@ public final class Game implements ChessPosition {
     private final TurnPolicy turns = new SideToMovePolicy();
     private PieceColor turn = PieceColor.WHITE;
 
-    public Game(Board board, PositionSetup setup) {
+    Game(Board board, PositionSetup setup) {
         this.board = board;
         addRule(new EnPassant());
         addRule(CastlingRights.all());
@@ -37,15 +35,15 @@ public final class Game implements ChessPosition {
         return turn;
     }
 
-    public void setTurn(PieceColor turn) {
+    void setTurn(PieceColor turn) {
         this.turn = turn;
     }
 
-    public void addRule(RuleState rule) {
+    void addRule(RuleState rule) {
         rules.put(rule.getClass(), rule);
     }
 
-    public void addGate(MoveGate gate) {
+    void addGate(MoveGate gate) {
         gates.add(gate);
     }
 
@@ -77,9 +75,5 @@ public final class Game implements ChessPosition {
             }
         }
         return true;
-    }
-
-    public Board board() {
-        return board;
     }
 }

@@ -1,14 +1,15 @@
-package pl.uam.chess.logic.move;
+package pl.uam.chess.logic.engine;
 
-import pl.uam.chess.logic.engine.EventBus;
+import pl.uam.chess.logic.move.MoveMaker;
+import pl.uam.chess.logic.move.MoveRequested;
 import pl.uam.chess.logic.pieces.ChessPosition;
 
-public final class MoveHandler {
+final class MoveHandler {
 
     private final EventBus events;
     private final MoveMaker moveMaker;
 
-    public MoveHandler(Board board, ChessPosition position, EventBus events) {
+    MoveHandler(Board board, ChessPosition position, EventBus events) {
         this.events = events;
         this.moveMaker = new MoveMaker(
                 board::at,
@@ -20,7 +21,7 @@ public final class MoveHandler {
                 position);
     }
 
-    public void onRequested(MoveRequested event) {
+    void onRequested(MoveRequested event) {
         events.publish(moveMaker.play(event.getFrom(), event.getTo()));
     }
 }

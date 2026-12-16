@@ -25,7 +25,9 @@ body {
 
 button,
 h1,
-p {
+h2,
+p,
+dl {
   font: inherit;
 }
 
@@ -37,7 +39,7 @@ p {
 }
 
 .panel {
-  width: min(560px, 100%);
+  width: min(920px, 100%);
 }
 
 header {
@@ -67,6 +69,115 @@ h1 {
 .turn.mate {
   color: #f0d56c;
   font-weight: 650;
+}
+
+.table {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 11rem;
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.rail h2 {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.moves ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.moves li {
+  color: #f0d56c;
+  font-family: Consolas, "Segoe UI Mono", monospace;
+  font-size: 0.92rem;
+}
+
+.move-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.rail-empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.stats dl {
+  margin: 0;
+}
+
+.stat {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid rgba(243, 239, 230, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stat dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stat dd {
+  margin: 0;
+  color: #f0d56c;
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.cast-skills {
+  margin-top: 0.85rem;
+}
+
+.cast-skills .skill-card {
+  width: 9.5rem;
+}
+
+.skill-card:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.skill-card:disabled:hover {
+  border-color: rgba(243, 239, 230, 0.22);
+  background: rgba(22, 32, 28, 0.55);
+}
+
+@media (max-width: 760px) {
+  .table {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.85rem;
+}
+
+.skill-armed {
+  outline: 2px solid #f0d56c;
+}
+
+.new-game:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .swatch {
@@ -306,6 +417,10 @@ h1 {
 
 .square.selected .coord {
   color: #3f441c;
+}
+
+.square.skill-mark {
+  box-shadow: inset 0 0 0 0.28rem #c45c26;
 }
 
 .hint {

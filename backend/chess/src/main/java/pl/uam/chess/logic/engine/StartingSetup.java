@@ -1,7 +1,6 @@
-package pl.uam.chess.logic.preparation;
+package pl.uam.chess.logic.engine;
 
 import java.util.Map;
-import pl.uam.chess.logic.move.Board;
 import pl.uam.chess.model.Bishop;
 import pl.uam.chess.model.Column;
 import pl.uam.chess.model.King;
@@ -13,7 +12,7 @@ import pl.uam.chess.model.Rook;
 import pl.uam.chess.model.Row;
 import pl.uam.chess.model.Square;
 
-public final class StartingSetup implements PositionSetup {
+final class StartingSetup implements PositionSetup {
 
     private static final Map<Column, String> BACK_RANK = Map.of(
             Column.A, Rook.NAME,

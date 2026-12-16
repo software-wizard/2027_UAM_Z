@@ -6,9 +6,6 @@ import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-import pl.uam.chess.StartGameData;
-import pl.uam.chess.communication.GameService;
-import pl.uam.chess.model.PieceColor;
 
 @Service
 public class PreparationService {
@@ -16,38 +13,35 @@ public class PreparationService {
     static final String GAME = "/game";
     static final int STARTING_COINS = 10;
 
-    private final DomainConverter domainConverter;
-    private final GameService gameService;
+    private final PreparationHandoff handoff;
     private final SkillStore skillStore;
-    private final Map<PieceColor, PrepPlayer> players = new EnumMap<>(PieceColor.class);
+    private final Map<PlayerSide, PrepPlayer> players = new EnumMap<>(PlayerSide.class);
 
-    public PreparationService(DomainConverter domainConverter, GameService gameService, SkillStore skillStore) {
-        this.domainConverter = domainConverter;
-        this.gameService = gameService;
+    public PreparationService(PreparationHandoff handoff, SkillStore skillStore) {
+        this.handoff = handoff;
         this.skillStore = skillStore;
     }
 
     public PreparationResponse open(PreparationRequest request) {
-        players.put(PieceColor.WHITE, new PrepPlayer(PieceColor.WHITE, STARTING_COINS));
-        players.put(PieceColor.BLACK, new PrepPlayer(PieceColor.BLACK, STARTING_COINS));
+        players.put(PlayerSide.WHITE, new PrepPlayer(PlayerSide.WHITE, STARTING_COINS));
+        players.put(PlayerSide.BLACK, new PrepPlayer(PlayerSide.BLACK, STARTING_COINS));
         return new PreparationResponse("/preparation", request.getWhite(), request.getBlack());
     }
 
     public PreparationResponse begin() {
-        StartGameData gameData = domainConverter.toGame(players.get(PieceColor.WHITE), players.get(PieceColor.BLACK));
-        gameService.start(gameData);
-        return new PreparationResponse(GAME, null,null);
+        handoff.accept(getPrepPlayer(PlayerSide.WHITE), getPrepPlayer(PlayerSide.BLACK));
+        return new PreparationResponse(GAME, null, null);
     }
 
     public List<Skill> allSkills() {
         return skillStore.getAllSkills();
     }
 
-    public PrepPlayerDto player(PieceColor color) {
+    public PrepPlayerDto player(PlayerSide color) {
         return view(getPrepPlayer(color));
     }
 
-    public PrepPlayerDto buy(PieceColor color, String skillName) {
+    public PrepPlayerDto buy(PlayerSide color, String skillName) {
         PrepPlayer player = getPrepPlayer(color);
         try {
             skillStore.buySkill(player, skillStore.create(skillName));
@@ -61,7 +55,7 @@ public class PreparationService {
         return new PrepPlayerDto(player.getColor(), player.getCoins(), List.copyOf(player.getSkills()));
     }
 
-    private PrepPlayer getPrepPlayer(PieceColor color) {
+    private PrepPlayer getPrepPlayer(PlayerSide color) {
         if (color == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown player");
         }

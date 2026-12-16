@@ -1,9 +1,10 @@
 package pl.uam.chess;
 
 import lombok.Value;
+import pl.uam.chess.logic.PlayerInfo;
 
 @Value
 public class StartGameData {
-    String white;
-    String black;
+    PlayerInfo white;
+    PlayerInfo black;
 }

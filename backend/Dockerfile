@@ -3,9 +3,11 @@ WORKDIR /src
 COPY pom.xml .
 COPY chess/pom.xml chess/pom.xml
 COPY game-preparation/pom.xml game-preparation/pom.xml
+COPY converter/pom.xml converter/pom.xml
 COPY lobby/pom.xml lobby/pom.xml
 COPY chess/src chess/src
 COPY game-preparation/src game-preparation/src
+COPY converter/src converter/src
 COPY lobby/src lobby/src
 RUN mvn -B -DskipTests package
 

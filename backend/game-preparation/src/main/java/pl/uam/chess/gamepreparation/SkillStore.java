@@ -4,7 +4,7 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 
 @Component
-public class SkillStore {
+class SkillStore {
 
     private final SkillFactory factory = new SkillFactory();
     private final List<Skill> allSkills = List.copyOf(factory.all());

@@ -5,8 +5,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import pl.uam.chess.communication.GameService;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -19,10 +17,7 @@ class PreparationSkillsTest {
 
     @BeforeEach
     void setUp() {
-        PreparationService service = new PreparationService(
-                new DomainConverter(),
-                new GameService(),
-                new SkillStore());
+        PreparationService service = new PreparationService((white, black) -> {}, new SkillStore());
         mockMvc = MockMvcBuilders.standaloneSetup(new PreparationController(service)).build();
     }
 
@@ -30,26 +25,23 @@ class PreparationSkillsTest {
     void listsEverySkill() throws Exception {
         mockMvc.perform(get("/api/preparation/skills"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(3))
-                .andExpect(jsonPath("$[0].name").value("A"))
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].name").value("WHAT_CLICKED"))
                 .andExpect(jsonPath("$[0].cost").value(1))
-                .andExpect(jsonPath("$[0].description").value("To jest skill A, tu powinien być opis"))
-                .andExpect(jsonPath("$[1].name").value("B"))
-                .andExpect(jsonPath("$[1].cost").value(5))
-                .andExpect(jsonPath("$[2].name").value("C"))
-                .andExpect(jsonPath("$[2].cost").value(9));
+                .andExpect(jsonPath("$[0].energyCost").value(1))
+                .andExpect(jsonPath("$[0].description").value("Pokazuje kliknięte pole. Kosztuje 1 energii i zajmuje turę."));
     }
 
     @Test
     void returnsThePlayerWithOwnedSkills() throws Exception {
-        mockMvc.perform(post("/api/preparation")
+        mockMvc.perform(post("/api/preparation/open")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"white\":\"Anna\",\"black\":\"Bartek\"}"))
                 .andExpect(status().isOk());
 
         mockMvc.perform(post("/api/preparation/skills/buy")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"color\":\"WHITE\",\"skill\":\"A\"}"))
+                        .content("{\"color\":\"WHITE\",\"skill\":\"WHAT_CLICKED\"}"))
                 .andExpect(status().isOk());
 
         mockMvc.perform(get("/api/preparation/players/WHITE"))
@@ -57,7 +49,7 @@ class PreparationSkillsTest {
                 .andExpect(jsonPath("$.color").value("WHITE"))
                 .andExpect(jsonPath("$.coins").value(9))
                 .andExpect(jsonPath("$.skills.length()").value(1))
-                .andExpect(jsonPath("$.skills[0].name").value("A"));
+                .andExpect(jsonPath("$.skills[0].name").value("WHAT_CLICKED"));
 
         mockMvc.perform(get("/api/preparation/players/BLACK"))
                 .andExpect(status().isOk())
@@ -67,38 +59,39 @@ class PreparationSkillsTest {
 
     @Test
     void buyChargesThePlayerThroughPrepPlayer() throws Exception {
-        mockMvc.perform(post("/api/preparation")
+        mockMvc.perform(post("/api/preparation/open")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"white\":\"Anna\",\"black\":\"Bartek\"}"))
                 .andExpect(status().isOk());
 
         mockMvc.perform(post("/api/preparation/skills/buy")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"color\":\"WHITE\",\"skill\":\"A\"}"))
+                        .content("{\"color\":\"WHITE\",\"skill\":\"WHAT_CLICKED\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.color").value("WHITE"))
                 .andExpect(jsonPath("$.coins").value(9))
                 .andExpect(jsonPath("$.skills.length()").value(1))
-                .andExpect(jsonPath("$.skills[0].name").value("A"))
+                .andExpect(jsonPath("$.skills[0].name").value("WHAT_CLICKED"))
                 .andExpect(jsonPath("$.skills[0].cost").value(1));
     }
 
     @Test
     void buyRejectsASkillThePlayerCannotAfford() throws Exception {
-        mockMvc.perform(post("/api/preparation")
+        mockMvc.perform(post("/api/preparation/open")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"white\":\"Anna\",\"black\":\"Bartek\"}"))
                 .andExpect(status().isOk());
 
-        mockMvc.perform(post("/api/preparation/skills/buy")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"color\":\"WHITE\",\"skill\":\"C\"}"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.coins").value(1));
+        for (int bought = 0; bought < PreparationService.STARTING_COINS; bought++) {
+            mockMvc.perform(post("/api/preparation/skills/buy")
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"color\":\"WHITE\",\"skill\":\"WHAT_CLICKED\"}"))
+                    .andExpect(status().isOk());
+        }
 
         mockMvc.perform(post("/api/preparation/skills/buy")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"color\":\"WHITE\",\"skill\":\"B\"}"))
+                        .content("{\"color\":\"WHITE\",\"skill\":\"WHAT_CLICKED\"}"))
                 .andExpect(status().isBadRequest());
     }
 
@@ -111,7 +104,7 @@ class PreparationSkillsTest {
 
         mockMvc.perform(post("/api/preparation/skills/buy")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"color\":\"WHITE\",\"skill\":\"A\"}"))
+                        .content("{\"color\":\"WHITE\",\"skill\":\"WHAT_CLICKED\"}"))
                 .andExpect(status().isOk());
 
         mockMvc.perform(post("/api/preparation")
@@ -127,11 +120,14 @@ class PreparationSkillsTest {
     }
 
     @Test
-    void factoryBuildsTheThreeSkills() {
+    void factoryBuildsTheCatalog() {
         SkillFactory factory = new SkillFactory();
 
-        assertThat(factory.all()).extracting(Skill::getName).containsExactly("A", "B", "C");
-        assertThat(factory.all()).extracting(Skill::getCost).containsExactly(1, 5, 9);
-        assertThat(factory.create("B").getDescription()).isEqualTo("To jest skill B, tu powinien być opis");
+        assertThat(factory.all()).extracting(Skill::getName).containsExactly("WHAT_CLICKED");
+        assertThat(factory.all()).extracting(Skill::getCost).containsExactly(1);
+        assertThat(factory.all()).extracting(Skill::getEnergyCost).containsExactly(1);
+        assertThat(factory.create("WHAT_CLICKED").getDescription())
+                .isEqualTo("Pokazuje kliknięte pole. Kosztuje 1 energii i zajmuje turę.");
+        assertThat(factory.create("WHAT_CLICKED").getEnergyCost()).isEqualTo(1);
     }
 }

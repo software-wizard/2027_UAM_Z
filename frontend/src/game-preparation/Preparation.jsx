@@ -239,6 +239,7 @@ function SkillCard({ skill, onSelect }) {
         <CoinIcon />
         {skill.cost}
       </span>
+      <span className="skill-card-cost energy-cost">{skill.energyCost} energii</span>
     </button>
   );
 }
@@ -270,6 +271,7 @@ function SkillPopup({ skill, fromShop, buyer, side, pending, onBuy, onClose }) {
         <p className="skill-card-cost popup-cost">
           <CoinIcon />
           {skill.cost}
+          <span className="energy-cost">{skill.energyCost} energii</span>
         </p>
         <p className="popup-description">{skill.description}</p>
         {fromShop && (
@@ -293,7 +295,7 @@ function SkillPopup({ skill, fromShop, buyer, side, pending, onBuy, onClose }) {
   );
 }
 
-function SkillIcon({ name }) {
+export function SkillIcon({ name }) {
   const common = {
     className: "skill-icon",
     viewBox: "0 0 24 24",
@@ -304,19 +306,21 @@ function SkillIcon({ name }) {
     strokeLinecap: "round",
     "aria-hidden": true,
   };
-  if (name === "B") {
+  if (name === "MOVE_HISTORY") {
     return (
       <svg {...common}>
-        <path d="M12 3.2 19 6.2v5.6c0 3.8-2.8 6.3-7 7.8-4.2-1.5-7-4-7-7.8V6.2z" />
-        <path d="M12 8.2v6.2" />
+        <path d="M8 6.5h11M8 12h11M8 17.5h11" />
+        <circle cx="4.2" cy="6.5" r="1.15" fill="currentColor" stroke="none" />
+        <circle cx="4.2" cy="12" r="1.15" fill="currentColor" stroke="none" />
+        <circle cx="4.2" cy="17.5" r="1.15" fill="currentColor" stroke="none" />
       </svg>
     );
   }
-  if (name === "C") {
+  if (name === "WHAT_CLICKED") {
     return (
       <svg {...common}>
-        <path d="M3.8 16.5 6.2 8l3.6 3.4L12 5.2l2.2 6.2L17.8 8l2.4 8.5z" />
-        <path d="M5 19h14" />
+        <circle cx="12" cy="12" r="3.2" />
+        <path d="M12 2.8v3.2M12 18v3.2M2.8 12h3.2M18 12h3.2" />
       </svg>
     );
   }

@@ -1,18 +1,17 @@
 package pl.uam.chess.logic.engine;
 
-import pl.uam.chess.logic.move.Board;
 import pl.uam.chess.logic.move.LegalMovesCalculator;
 import pl.uam.chess.logic.pieces.ChessPosition;
 import pl.uam.chess.model.Piece;
 import pl.uam.chess.model.PieceColor;
 
-public final class MateCalculator {
+final class MateCalculator {
 
     private final Board board;
     private final ChessPosition position;
     private final LegalMovesCalculator legalMovesCalculator;
 
-    public MateCalculator(Board board, ChessPosition position, LegalMovesCalculator legalMovesCalculator) {
+    MateCalculator(Board board, ChessPosition position, LegalMovesCalculator legalMovesCalculator) {
         this.board = board;
         this.position = position;
         this.legalMovesCalculator = legalMovesCalculator;
